@@ -1,0 +1,68 @@
+# Portfolio Optimizer Configuration
+
+# Data source configuration
+data:
+  source: yahoo  # yahoo, csv, alpha_vantage
+  cache_dir: ./data/cache
+  default_period: 5y  # 1mo, 3mo, 6mo, 1y, 2y, 5y, 10y, max
+  use_cache: true
+  cache_expiry_days: 1
+
+# Optimization parameters
+optimization:
+  default_method: mean-variance  # mean-variance, black-litterman, risk-parity, max-sharpe
+  risk_free_rate: 0.02  # Annual risk-free rate (2%)
+  max_iterations: 1000
+
+  # Black-Litterman parameters
+  black_litterman:
+    tau: 0.025  # Uncertainty in prior
+    risk_aversion: 2.5  # Market risk aversion
+
+  # Constraints
+  constraints:
+    long_only: true
+    min_weight: 0.0
+    max_weight: 0.5  # Maximum 50% in single asset
+    max_turnover: 0.5  # Maximum 50% turnover
+
+# Risk analysis parameters
+risk:
+  var_confidence: 0.95  # 95% confidence level for VaR
+  cvar_confidence: 0.95
+  monte_carlo_simulations: 10000
+  time_horizon_days: 252  # 1 year
+
+# Backtesting parameters
+backtesting:
+  initial_value: 100000.0
+  transaction_cost: 0.001  # 0.1% per trade
+  slippage: 0.0005  # 0.05% slippage
+  rebalance_frequency: M  # D, W, M, Q, Y
+
+# Rebalancing strategies
+rebalancing:
+  method: periodic  # periodic, threshold, volatility_target
+
+  # Threshold rebalancing
+  threshold:
+    max_drift: 0.05  # 5% drift threshold
+
+  # Volatility targeting
+  volatility_target:
+    target_vol: 0.10  # 10% annual volatility
+    lookback_window: 60  # Days
+
+# Visualization settings
+visualization:
+  style: whitegrid  # whitegrid, darkgrid, white, dark
+  figure_size: [12, 8]
+  dpi: 300
+  save_format: png  # png, pdf, svg
+
+# Reporting
+reporting:
+  output_dir: ./reports
+  generate_html: true
+  generate_pdf: false
+  include_charts: true
